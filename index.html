@@ -147,10 +147,20 @@
 
     .hero-bio {
       font-size: 0.94rem;
-      line-height: 1.62;
+      line-height: 1.56;
       color: #c2c2ca;
-      height: 92px;
+      height: 78px;
       overflow: hidden;
+    }
+
+    .hero-gear {
+      margin-top: 8px;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      height: 18px;
+      line-height: 18px;
+      white-space: nowrap;
     }
 
     .lang-switcher {
@@ -216,7 +226,7 @@
       display: block;
     }
 
-    /* ================= ОСНОВНОЙ БЛОК (ЖЁСТКАЯ ПРИВЯЗКА КОЛОНОК) ================= */
+    /* ================= ОСНОВНОЙ БЛОК ================= */
     .main-section {
       position: relative;
       z-index: 2;
@@ -262,17 +272,6 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .empty-state {
-      background-color: var(--bg-card);
-      border: 1px dashed var(--border);
-      border-radius: 6px;
-      padding: 36px 24px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      line-height: 1.5;
     }
 
     .accordion {
@@ -371,7 +370,7 @@
       font-size: 0.88rem;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       cursor: pointer;
       text-align: left;
       transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -395,6 +394,27 @@
     .track-item.active .track-dot {
       background-color: var(--accent-bright);
       box-shadow: 0 0 8px var(--accent-bright);
+    }
+
+    /* Тихая, неакцентная плашечка языка */
+    .track-lang-badge {
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #82828d;
+      border: 1px solid #2d2d35;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 3px;
+      padding: 1px 5px;
+      line-height: 1.3;
+      flex-shrink: 0;
+    }
+
+    .track-item.active .track-lang-badge {
+      color: #b4b4bf;
+      border-color: rgba(158, 42, 43, 0.45);
     }
 
     .player-box {
@@ -463,7 +483,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* ================= ПРАВАЯ КОЛОНКА (НАМЕРТВО ЗАКРЕПЛЕНА) ================= */
+    /* ================= ПРАВАЯ КОЛОНКА ================= */
     .stage-col {
       position: sticky;
       top: 40px;
@@ -557,19 +577,38 @@
 
     .yt-trigger:hover { background: var(--accent); border-color: var(--accent-bright); color: #fff; }
 
-    .contacts { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
-
-    .contact-link {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 0.86rem;
-      display: inline-flex;
+    .contacts {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      transition: color 0.2s ease;
+      gap: 14px;
     }
 
-    .contact-link:hover { color: #fff; }
+    .contacts-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .contact-icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .contact-icon-btn:hover {
+      color: #fff;
+      border-color: var(--accent-bright);
+      background: rgba(158, 42, 43, 0.18);
+    }
 
     /* ================= МОДАЛКА YOUTUBE ================= */
     .modal-backdrop {
@@ -630,6 +669,16 @@
     }
     .short-card iframe { width: 100%; height: 100%; border: none; }
 
+    .modal-note {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
     /* ================= АДАПТИВ ================= */
     @media (max-width: 940px) {
       .hero {
@@ -671,6 +720,7 @@
         <p class="hero-bio" data-i18n="bio">
           Baritone with wide contrast: from calm, dark narration to raspy character reads, harsh false-cord distortion, and deep creature voices.
         </p>
+        <p class="hero-gear" data-i18n="gear">Mic: Samson</p>
       </div>
 
       <nav class="lang-switcher" aria-label="Language switcher">
@@ -728,11 +778,17 @@
       </button>
 
       <div class="contacts">
-        <a class="contact-link" href="https://t.me/LazyAniNeko" target="_blank" rel="noopener">
-          <span>Telegram:</span> @LazyAniNeko
+        <span class="contacts-label" data-i18n="contactLabel">Contact me</span>
+        <a class="contact-icon-btn" href="https://t.me/LazyAniNeko" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+          </svg>
         </a>
-        <a class="contact-link" href="mailto:dimkadarkfearofthedark@gmail.com">
-          dimkadarkfearofthedark@gmail.com
+        <a class="contact-icon-btn" href="mailto:dimkadarkfearofthedark@gmail.com" aria-label="Email" title="Email">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="20" height="16" x="2" y="4" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
         </a>
       </div>
     </footer>
@@ -746,6 +802,9 @@
         <button class="modal-close" id="closeYoutubeModal" aria-label="Close">×</button>
       </div>
       <div class="shorts-grid" id="shortsGrid"></div>
+      <p class="modal-note" data-i18n="ytModalNote">
+        The voice in these videos is 100% mine. AI was used only for the background music and illustrations.
+      </p>
     </div>
   </div>
 
@@ -764,71 +823,156 @@
       '7Az0_jMfWjs'
     ];
 
-    const CATEGORIES_BY_LANG = {
-      en: [
-        {
-          id: 'eng-creatures',
-          title: 'Dark Fantasy & Creatures',
-          subtitle: '3 tracks · Demons, goblins, dual voices',
-          tracks: [
-            { src: 'audio/demon.mp3', image: 'img/demon.webp', title: 'Demon / Abyss Lord' },
-            { src: 'audio/goblin.mp3', image: 'img/goblin.webp', title: 'Goblin / Harsh Antagonist' },
-            { src: 'audio/gollum-smeagol.mp3', image: 'img/gollum.webp', title: 'Gollum / Smeagol Dual Voice' }
-          ]
-        }
-      ],
-      ru: [
-        {
-          id: 'ru-characters',
-          title: 'Персонажи',
-          subtitle: '1 трек · Контраст баса и хрипа',
-          tracks: [
-            { src: 'audio/troll-leshy.mp3', image: 'img/troll-leshy.webp', title: 'Тролль и Леший — контраст баса и хрипа' }
-          ]
+    /* Все треки видны всегда, язык сайта переводит названия, а плашечка слева показывает язык записи */
+    const CATEGORIES = [
+      {
+        id: 'creatures',
+        title: {
+          en: 'Dark Fantasy & Creatures',
+          ru: 'Тёмное фэнтези и монстры',
+          by: 'Цёмнае фэнтэзі і монстры'
         },
-        {
-          id: 'ru-narration',
-          title: 'Художественная начитка',
-          subtitle: '2 трека · Мистика и классика',
-          tracks: [
-            { src: 'audio/viy-queen.mp3', image: 'img/narration.webp', title: 'Художественная начитка: Вий / Пиковая дама' },
-            { src: 'audio/litres-chekhov-andreev.mp3', image: 'img/narration.webp', title: 'Чехов — Сапожник и нечистая сила / Андреев — Ангелочек' }
-          ]
-        }
-      ],
-      by: []
-    };
+        subtitle: {
+          en: '4 tracks · Demons, goblins, dual voices',
+          ru: '4 трека · Демоны, гоблины, двойные голоса',
+          by: '4 трэкі · Дэманы, гобліны, падвойныя галасы'
+        },
+        tracks: [
+          {
+            src: 'audio/demon.mp3',
+            lang: 'EN',
+            image: 'img/demon.webp',
+            title: {
+              en: 'Demon / Abyss Lord',
+              ru: 'Демон / Владыка Бездны',
+              by: 'Дэман / Уладар Бездані'
+            }
+          },
+          {
+            src: 'audio/goblin.mp3',
+            lang: 'EN',
+            image: 'img/goblin.webp',
+            title: {
+              en: 'Goblin / Harsh Antagonist',
+              ru: 'Гоблин / Хриплый антагонист',
+              by: 'Гоблін / Хрыплы антаганіст'
+            }
+          },
+          {
+            src: 'audio/gollum-smeagol.mp3',
+            lang: 'EN',
+            image: 'img/gollum.webp',
+            title: {
+              en: 'Gollum / Smeagol Dual Voice',
+              ru: 'Голлум / Смеагол — двойной голос',
+              by: 'Голум / Смеагол — падвойны голас'
+            }
+          },
+          {
+            src: 'audio/troll-leshy.mp3',
+            lang: 'RU',
+            image: 'img/troll-leshy.webp',
+            title: {
+              en: 'Troll & Leshy — Bass & Rasp Contrast',
+              ru: 'Тролль и Леший — контраст баса и хрипа',
+              by: 'Троль і Лесун — кантраст басу і хрыпу'
+            }
+          }
+        ]
+      },
+      {
+        id: 'narration',
+        title: {
+          en: 'Narration & Classics',
+          ru: 'Художественная начитка',
+          by: 'Мастацкая начытка'
+        },
+        subtitle: {
+          en: '4 tracks · Mysticism, classics & Belarusian prose',
+          ru: '4 трека · Мистика, классика и белорусская проза',
+          by: '4 трэкі · Містыка, класіка і беларуская проза'
+        },
+        tracks: [
+          {
+            src: 'audio/viy-queen.mp3',
+            lang: 'RU',
+            image: 'img/narration.webp',
+            title: {
+              en: 'Viy / The Queen of Spades',
+              ru: 'Вий / Пиковая дама',
+              by: 'Вій / Пікавая дама'
+            }
+          },
+          {
+            src: 'audio/litres-chekhov-andreev.mp3',
+            lang: 'RU',
+            image: 'img/litres-chekhov-andreev.webp',
+            title: {
+              en: 'Chekhov — The Shoemaker and the Devil / Andreev — The Little Angel',
+              ru: 'Чехов — Сапожник и нечистая сила / Андреев — Ангелочек',
+              by: 'Чэхаў — Шавец і нячыстая сіла / Андрэеў — Анёлачак'
+            }
+          },
+          {
+            src: 'audio/by_zavalnya_boy-fish.mp3',
+            lang: 'BY',
+            image: 'img/zavalnya.webp',
+            title: {
+              en: 'Nobleman Zavalnia: The Boy-Fish',
+              ru: 'Шляхтич Завальня: история про мальчика-рыбу',
+              by: 'Шляхціц Завальня: гісторыя пра хлопчыка-рыбу'
+            }
+          },
+          {
+            src: 'audio/by_wild_hunt.mp3',
+            lang: 'BY',
+            image: 'img/king-stakh.webp',
+            title: {
+              en: 'King Stakh’s Wild Hunt',
+              ru: 'Дикая охота короля Стаха',
+              by: 'Дзікае паляванне караля Стаха'
+            }
+          }
+        ]
+      }
+    ];
 
     const i18n = {
       en: {
         role: 'Voice Actor & Narrator (EN / RU / BE)',
         name: 'DimkaDark',
         bio: 'Baritone with wide contrast: from calm, dark narration to raspy character reads, harsh false-cord distortion, and deep creature voices.',
+        gear: 'Mic: Samson',
         samplesTitle: 'Voice Reels',
         samplesHint: 'Select a category to listen',
-        emptyText: 'No recordings added yet.',
+        contactLabel: 'Contact me',
         ytButton: 'Video Samples (Shorts)',
-        ytModalTitle: 'Video Samples (YouTube Shorts)'
+        ytModalTitle: 'Video Samples (YouTube Shorts)',
+        ytModalNote: 'The voice in these videos is 100% mine. AI was used only for the background music and illustrations.'
       },
       ru: {
         role: 'Актёр озвучки и чтец (EN / RU / BE)',
-        name: 'ДмиДарк',
+        name: 'DimkaDark',
         bio: 'Баритон с широким контрастом: от спокойной мрачной декламации до хриплых характерных голосов, жёсткого харша и глубоких утробных монстров.',
+        gear: 'Микрофон: Samson',
         samplesTitle: 'Примеры озвучки',
         samplesHint: 'Выберите категорию для прослушивания',
-        emptyText: 'Записи скоро появятся.',
+        contactLabel: 'Связаться со мной',
         ytButton: 'Примеры видео (Shorts)',
-        ytModalTitle: 'Примеры видео (YouTube Shorts)'
+        ytModalTitle: 'Примеры видео (YouTube Shorts)',
+        ytModalNote: 'Голос в видео полностью мой. ИИ использовался только для музыки и иллюстраций.'
       },
       by: {
         role: 'Акцёр агучкі і чытальнік (EN / RU / BE)',
-        name: 'ДзмiДарк',
+        name: 'DimkaDark',
         bio: 'Барытон з шырокім кантрастам: ад спакойнай змрочнай дэкламацыі да хрыплых характэрных галасоў, жорсткага харшу і глыбокіх утробных монстраў.',
+        gear: 'Мікрафон: Samson',
         samplesTitle: 'Прыклады агучкі',
-        samplesHint: "Хутка з'явяцца запісы",
-        emptyText: "Беларускамоўныя запісы пакуль у працэсе — хутка з'явяцца.",
+        samplesHint: 'Абярыце катэгорыю для праслухоўвання',
+        contactLabel: 'Звязацца са мной',
         ytButton: 'Прыклады відэа (Shorts)',
-        ytModalTitle: 'Прыклады відэа (YouTube Shorts)'
+        ytModalTitle: 'Прыклады відэа (YouTube Shorts)',
+        ytModalNote: 'Голас у відэа цалкам мой. ШІ выкарыстоўваўся толькі для музыкі і ілюстрацый.'
       }
     };
 
@@ -838,7 +982,6 @@
     const audio = new Audio();
     let playingCatId = null;
 
-    /* Храним экземпляры плееров YouTube Shorts */
     let ytPlayers = [];
     let ytApiReady = false;
     window.onYouTubeIframeAPIReady = function () {
@@ -909,13 +1052,18 @@
       });
       document.documentElement.lang = currentLang === 'by' ? 'be' : currentLang;
       buildAccordion();
+
+      if (playingCatId && activeTrackState[playingCatId] !== undefined) {
+        const cat = CATEGORIES.find(c => c.id === playingCatId);
+        const tr = cat?.tracks[activeTrackState[playingCatId]];
+        if (tr) stageCaption.textContent = tr.title[currentLang];
+      }
     }
 
     function updateAccordionUI() {
-      const categories = CATEGORIES_BY_LANG[currentLang] || [];
       accordionEl.querySelectorAll('.acc-item').forEach(item => {
         const catId = item.dataset.catId;
-        const cat = categories.find(c => c.id === catId);
+        const cat = CATEGORIES.find(c => c.id === catId);
         if (!cat) return;
 
         const isOpen = openCatId === catId;
@@ -942,17 +1090,8 @@
 
     function buildAccordion() {
       accordionEl.innerHTML = '';
-      const categories = CATEGORIES_BY_LANG[currentLang] || [];
 
-      if (categories.length === 0) {
-        const empty = document.createElement('div');
-        empty.className = 'empty-state';
-        empty.textContent = i18n[currentLang].emptyText;
-        accordionEl.appendChild(empty);
-        return;
-      }
-
-      categories.forEach(cat => {
+      CATEGORIES.forEach(cat => {
         const item = document.createElement('div');
         item.className = 'acc-item';
         item.dataset.catId = cat.id;
@@ -960,8 +1099,8 @@
         item.innerHTML = `
           <button class="acc-trigger" type="button">
             <div class="acc-title-group">
-              <span class="acc-cat-title">${cat.title}</span>
-              <span class="acc-cat-sub">${cat.subtitle}</span>
+              <span class="acc-cat-title">${cat.title[currentLang]}</span>
+              <span class="acc-cat-sub">${cat.subtitle[currentLang]}</span>
             </div>
             <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="m6 9 6 6 6-6"/>
@@ -975,7 +1114,8 @@
                     <li>
                       <button type="button" class="track-item" data-track-idx="${i}">
                         <span class="track-dot"></span>
-                        <span>${tr.title}</span>
+                        <span class="track-lang-badge">${tr.lang}</span>
+                        <span>${tr.title[currentLang]}</span>
                       </button>
                     </li>
                   `).join('')}
@@ -1033,7 +1173,7 @@
               pauseAllYouTube();
               audio.play().catch(() => {});
               const tr = cat.tracks[idx];
-              showStageTrackArt(tr.image, tr.title);
+              showStageTrackArt(tr.image, tr.title[currentLang]);
             } else {
               audio.pause();
               showStageDefaultMic();
@@ -1060,8 +1200,7 @@
     }
 
     function playTrack(catId, trackIdx, autoPlay = true) {
-      const categories = CATEGORIES_BY_LANG[currentLang] || [];
-      const cat = categories.find(c => c.id === catId);
+      const cat = CATEGORIES.find(c => c.id === catId);
       if (!cat) return;
       const track = cat.tracks[trackIdx];
       if (!track) return;
@@ -1073,7 +1212,7 @@
       audio.src = track.src;
       audio.currentTime = 0;
 
-      showStageTrackArt(track.image, track.title);
+      showStageTrackArt(track.image, track.title[currentLang]);
 
       if (autoPlay) {
         audio.play().catch(() => {});
@@ -1108,15 +1247,11 @@
         document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentLang = btn.dataset.lang;
-        openCatId = null;
-        audio.pause();
-        playingCatId = null;
-        showStageDefaultMic();
         applyTranslations();
       });
     });
 
-    /* ================= МОДАЛКА YOUTUBE С ОБЩИМ КОНТРОЛЕМ МЕДИА ================= */
+    /* ================= МОДАЛКА YOUTUBE ================= */
     const ytModal = document.getElementById('ytModal');
     const shortsGrid = document.getElementById('shortsGrid');
 
