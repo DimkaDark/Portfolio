@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DimkaDark — Voice Actor & Narrator</title>
 
+  <!-- SEO & Open Graph (превью для Telegram, соцсетей и мессенджеров) -->
+  <!-- Замени https://ТВОЙ-САЙТ/ на свой реальный адрес на GitHub Pages -->
+  <meta name="description" content="Voice Actor & Narrator (EN / RU / BE). Deep baritone: from calm, dark narration and classics to raspy characters, harsh false-cord distortion, and creature voices." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DimkaDark" />
+  <meta property="og:title" content="DimkaDark — Voice Actor & Narrator (EN / RU / BE)" />
+  <meta property="og:description" content="Baritone with wide contrast: from calm, dark narration to raspy character reads, harsh false-cord distortion, and deep creature voices." />
+  <meta property="og:url" content="https://ТВОЙ-САЙТ/" />
+  <meta property="og:image" content="https://ТВОЙ-САЙТ/main_avatar.webp" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DimkaDark — Voice Actor & Narrator (EN / RU / BE)" />
+  <meta name="twitter:description" content="Baritone with wide contrast: from calm, dark narration to raspy character reads, harsh false-cord distortion, and deep creature voices." />
+  <meta name="twitter:image" content="https://ТВОЙ-САЙТ/main_avatar.webp" />
+
   <!-- Иконка сайта (favicon) во вкладке браузера -->
   <link rel="icon" type="image/webp" href="icon.webp" />
   <link rel="apple-touch-icon" href="icon.webp" />
@@ -396,7 +411,6 @@
       box-shadow: 0 0 8px var(--accent-bright);
     }
 
-    /* Тихая, неакцентная плашечка языка */
     .track-lang-badge {
       font-family: var(--font-display);
       font-size: 0.66rem;
@@ -888,11 +902,31 @@
           by: 'Мастацкая начытка'
         },
         subtitle: {
-          en: '4 tracks · Mysticism, classics & Belarusian prose',
-          ru: '4 трека · Мистика, классика и белорусская проза',
-          by: '4 трэкі · Містыка, класіка і беларуская проза'
+          en: '6 tracks · Noir, mysticism, classics & prose',
+          ru: '6 треков · Нуар, мистика, классика и проза',
+          by: '6 трэкаў · Нуар, містыка, класіка і проза'
         },
         tracks: [
+          {
+            src: 'audio/narration1_midnight.mp3',
+            lang: 'EN',
+            image: 'img/midnight.webp',
+            title: {
+              en: 'Midnight City — Calm Noir Baritone',
+              ru: 'Ночной город — спокойный нуарный баритон',
+              by: 'Начны горад — спакойны нуарны барытон'
+            }
+          },
+          {
+            src: 'audio/silence_out_of_city.mp3',
+            lang: 'RU',
+            image: 'img/silence.webp',
+            title: {
+              en: 'Silence Out of City — Suspense Monologue',
+              ru: 'Тишина за городом — атмосферный монолог',
+              by: 'Цішыня за горадам — атмасферны маналог'
+            }
+          },
           {
             src: 'audio/viy-queen.mp3',
             lang: 'RU',
